@@ -12,7 +12,11 @@ Note that PDK is the process design kit, this is very important in the open sour
 
 ![OpenLANE Working directory](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/Working_dir_openLANE.JPG)  
 
-Below is the command to start openLANE
+Before start the OpenLANE, important to make sure the file ./designs/<design>/config.tcl available and updated as per need.
+Config file:
+![config.tcl](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/COFIG_TCL.JPG)
+
+Below is the command to start openLANE:
 
 ![OpenLANE Intro](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/OpenLANE_Intro.JPG)
 
@@ -21,13 +25,25 @@ Adding Package openLANE 0.9:
 ![OpenLANE Package](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/OpenLANE_Package.JPG)
 
 
-It is important to prepare the design after invoke the package. The current design is picorv32a.
+It is important to prepare the design after invoke the package. The current design is picorv32a.so we need to issue prep -design picorv32a which will merge all the LEF and also complete padding:
 
- 
+![preparing](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/preparing.JPG)
 
+After preparing, we need to perform synthesis. The Mapping and static timing analysis also performed in the Synthesis stage.below are the open source tools used for each tasks:
 **Synthesis**
 1. yosys - Performs RTL synthesis
 2. abc - Performs technology mapping
-3. OpenSTA - Pefroms static timing analysis on the resulting netlist to generate timing reports
+3. OpenSTA - Performs static timing analysis on the resulting net-list to generate timing reports
+
+**run_synthesis ** is the command for start synthesis. Synthesis takes a few minutes(according to the depth of design), below is the result summary:
+![Synthesis](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/picorv32a_synthesis_result.JPG) 
+
+Important is flop ratio. the flop ratio = Total number of flip-flops / Total number of Cells
+
+Here,the total number of Dflipflop = 1634 and total Cells = 17323 and the ratio = 0.094
+
+
+
+
 
 
