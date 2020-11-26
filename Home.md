@@ -13,7 +13,9 @@ Note that PDK is the process design kit, this is very important in the open sour
 ![OpenLANE Working directory](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/Working_dir_openLANE.JPG)  
 
 Before start the OpenLANE, important to make sure the file ./designs/[design]/config.tcl available and updated as per need.
+
 Config file:
+
 ![config.tcl](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/COFIG_TCL.JPG)
 
 Below is the command to start openLANE:
@@ -23,7 +25,6 @@ Below is the command to start openLANE:
 Adding Package openLANE 0.9:
 
 ![OpenLANE Package](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/OpenLANE_Package.JPG)
-
 
 It is important to prepare the design after invoke the package. The current design is picorv32a.so we need to issue prep -design picorv32a which will merge all the LEF and also complete padding:
 
