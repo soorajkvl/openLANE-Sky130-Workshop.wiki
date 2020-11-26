@@ -12,7 +12,7 @@ Note that PDK is the process design kit, this is very important in the open sour
 
 ![OpenLANE Working directory](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/Working_dir_openLANE.JPG)  
 
-Before start the OpenLANE, important to make sure the file ./designs/<design>/config.tcl available and updated as per need.
+Before start the OpenLANE, important to make sure the file ./designs/[design]/config.tcl available and updated as per need.
 Config file:
 ![config.tcl](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/COFIG_TCL.JPG)
 
@@ -38,9 +38,11 @@ After preparing, we need to perform synthesis. The Mapping and static timing ana
 **run_synthesis ** is the command for start synthesis. Synthesis takes a few minutes(according to the depth of design), below is the result summary:
 ![Synthesis](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/picorv32a_synthesis_result.JPG) 
 
-Important is flop ratio. the flop ratio = Total number of flip-flops / Total number of Cells
+Important is flop ratio. the **flop ratio = Total number of flip-flops / Total number of Cells**
 
-Here,the total number of Dflipflop = 1634 and total Cells = 17323 and the ratio = 0.094
+Here,the total number of D flip-flop = 1634 and total number of Cells = 17323 and the ratio = 0.094
+
+All the runs available in working_dir/openLANE/design/picorv32a/runs directory names as date.
 
 
 
