@@ -48,7 +48,26 @@ Here,the total number of D flip-flop = 1634 and total number of Cells = 17323 an
 All the runs available in working_dir/openLANE/design/picorv32a/runs directory names as date.
 
 
+**Floorplan and PDN:**
 
+This is the first major step in getting your layout done, and this is the most important one.Your floorplan determines your chip quality. Floorplanning includes
+* Define the size of your chip/block and Aspect ratio
+* Defining the core area and IO core spacing
+* Defining ports specified by top level engineer.
+* Design a Floor Plan and Power Network with horizontal metal layer such that the total IR Drop must be less than 5% (VDD+VSS) of VDD to operate within the power budget.
+* IO Placement/Pin placement
+* Allocates power routing resources
+* Place the hard macros (fly-line analysis) and reserve space for standard cells. 
+* Defining Placement and Routing blockages blockages
+* If we have multi height cells in the reference library separate placement rows have to be provided for two different unit tiles.
+* Creating I/O Rings
+* Creating the Pad Ring for the Chip
+* Creating I/O Pin Rings for Blocks     
 
+_**Tools:**_
 
-
+1. init_fp - Defines the core area for the macro as well as the rows (used for placement) and the tracks (used for routing)
+2. ioplacer - Places the macro input and output ports
+3. pdn - Generates the power distribution network
+4. tapcell - Inserts welltap and decap cells in the floorplan
+                  
