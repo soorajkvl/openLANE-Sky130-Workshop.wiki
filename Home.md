@@ -1,8 +1,12 @@
 Welcome to the openLANE-Sky130-Workshop wiki!
 
+OpenLANE is an automated RTL to GDSII flow based on several components including OpenROAD, Yosys, Magic, Netgen, Fault, OpenPhySyn, SPEF-Extractor and custom methodology scripts for design exploration and optimization.
+
 Below is the openLANE flow (RTL2GDSII):
 
 ![OpenLANE Flow](https://github.com/efabless/openlane/blob/master/doc/openlane.flow.1.png)
+
+Each flow run based on TCL scripts available in the [vsdflow](https://github.com/kunalg123/vsdflow) 
 
 Working directory and available folders:
 
@@ -39,6 +43,7 @@ After preparing, we need to perform synthesis. The Mapping and static timing ana
 3. OpenSTA - Performs static timing analysis on the resulting net-list to generate timing reports
 
 **_run_synthesis_** is the command for start synthesis. Synthesis takes a few minutes(according to the depth of design), below is the result summary:
+
 ![Synthesis](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/Snapshots/picorv32a_synthesis_result.JPG) 
 
 Important is flop ratio. the **flop ratio = Total number of flip-flops / Total number of Cells**
@@ -70,6 +75,57 @@ _**Tools:**_
 2. ioplacer - Places the macro input and output ports
 3. pdn - Generates the power distribution network
 4. tapcell - Inserts welltap and decap cells in the floorplan
-                  
-Floorplan config:
+
+In this workshop, we are going to run floorplan first. The PDN (Power distribution network) will run later part in the flow.     
+              
+**Floorplan config:**
+
+![Config Floorplaning ](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/Snapshots/Floor_planing_CONFIG.PNG)
+
+_**run_floorplan**_ is the command for start floorplan.Below are a few snapshots after completing floorplan:
+
+![Floorplan result ](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/Snapshots/Floor_planing_result.PNG)
+
+Below snapshot contains the die area with the _UNIT DISTANCE MICRONS 1000;_ this means the die area [(Lower left(ll) X,Lower left(ll) Y),(Upper Right(ur) X,Upper Right(ur) Y)] are calculated with 1 um = 100 Database unit.
+
+![Floorplan result](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/Snapshots/Floor_planing_result_1.PNG)  
+
+Command to open the floorplan /work_dir/openLANE/design/picorv32a/runs/[Tag]/floorplan/*.def file using magic:
+
+![Magic Floorplan](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/Snapshots/opening_magic_floor_plan.PNG) 
+
+Floorplan in **Magic**  (more details available in http://opencircuitdesign.com/magic/):
+
+![Floorplan in magic](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/Snapshots/magic_initial_window.PNG)
+
+Use "z" and "Shift+z" for zoom-in and zoom-out and use the command "what" in the  "tkcon 2.3 main" xterm for viewing detials of any selected (use "s" once mouse point over the pin) pins:
+
+![Floor plan metal details](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/Snapshots/metal%20details.PNG)
+
+**Placement**
+
+Placement is the process of finding a suitable physical location for each cell in the block.
+Tool only determine the location of each standard cell on the die.
+Placement does not just place the standard cell available in the synthesized netlist, it also optimized the design.
+
+The tool determines the location of each of the standard cell on the core. Various factors come into play like the timing requirement of the system, the interconnect length and hence the connections between cells, power dissipation, etc. the interconnect length depends on the placement solution used, and it is very important in determining the performance of the system as the geometries shrink.
+Placement will be driven based on different criteria like timing driven, congestion driven, power optimization.
+
+_**Tools:**_
+
+1. RePLace - Performs global placement
+2. Resizer - Performs optional optimizations on the design
+3. OpenPhySyn - Performs timing optimizations on the design
+4. OpenDP - Perfroms detailed placement to legalize the globally placed components
+
+_**run_placement**_ is the command for start placement.Below are a few snapshots after completing placement using magic:
+
+Terminal : 
+
+![placement_terminal](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/Snapshots/run_placement_terminal.PNG)
+
+Magic "expand" command to view the layout of a cell after placement:
+
+![Expand_magic](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/Snapshots/magic_expand_the_cell.PNG)
+
 
