@@ -1,5 +1,20 @@
 Welcome to the openLANE-Sky130-Workshop wiki!
 
+**Physical design**
+
+Physical design means --->> netlist (.v ) converted into GDSII form(layout form)
+logical connectivity of cells converted into physical connectivity.
+During physical design, all design components are instantiated with their geometric representations. In other words, all macros, cells, gates, transistors, etc., with fixed shapes and sizes per fabrication layer, are assigned spatial locations (placement) and have appropriate routing connections (routing) completed in metal layers.
+
+Physical design directly impacts circuit performance, area, reliability, power, and manufacturing yield. Examples of these impacts are discussed below.
+Performance: long routes have significantly longer signal delays.
+* Area: placing connected modules far apart results in larger and slower chips.
+* Reliability: A large number of vias can significantly reduce the reliability of the circuit.
+* Power: transistors with smaller gate lengths achieve greater switching speeds at the cost of higher leakage current and manufacturing variability; larger transistors and longer wires result in greater dynamic power dissipation.
+* Yield: wires routed too close together may decrease yield due to electrical shorts occurring during manufacturing, but spreading gates too far apart may also undermine yield due to longer wires and a higher probability of opens
+
+**OpenLANE (open sourse automated flow):** 
+
 OpenLANE is an automated RTL to GDSII flow based on several components including OpenROAD, Yosys, Magic, Netgen, Fault, OpenPhySyn, SPEF-Extractor and custom methodology scripts for design exploration and optimization.
 
 Below is the openLANE flow (RTL2GDSII):
