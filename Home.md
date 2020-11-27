@@ -101,7 +101,7 @@ _**run_floorplan**_ is the command for start floorplan.Below are a few snapshots
 
 ![Floorplan result ](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/Snapshots/Floor_planing_result.PNG)
 
-Below snapshot contains the die area with the _UNIT DISTANCE MICRONS 1000;_ this means the die area [(Lower left(ll) X,Lower left(ll) Y),(Upper Right(ur) X,Upper Right(ur) Y)] are calculated with 1 um = 100 Database unit.
+Below snapshot contains the die area with the _UNIT DISTANCE MICRONS 1000;_ this means the die area [(Lower left(ll) X,Lower left(ll) Y),(Upper Right(ur) X,Upper Right(ur) Y)] are calculated with 1 um = 1000 Database unit.
 
 ![Floorplan result](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/Snapshots/Floor_planing_result_1.PNG)  
 
