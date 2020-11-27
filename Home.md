@@ -31,12 +31,14 @@ It is important to prepare the design after invoke the package. The current desi
 ![preparing](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/preparing.JPG)
 
 After preparing, we need to perform synthesis. The Mapping and static timing analysis also performed in the Synthesis stage.below are the open source tools used for each tasks:
+
 **Synthesis**
+
 1. yosys - Performs RTL synthesis
 2. abc - Performs technology mapping
 3. OpenSTA - Performs static timing analysis on the resulting net-list to generate timing reports
 
-**run_synthesis ** is the command for start synthesis. Synthesis takes a few minutes(according to the depth of design), below is the result summary:
+**_run_synthesis_** is the command for start synthesis. Synthesis takes a few minutes(according to the depth of design), below is the result summary:
 ![Synthesis](https://github.com/soorajkvl/openLANE-Sky130-Workshop/blob/main/picorv32a_synthesis_result.JPG) 
 
 Important is flop ratio. the **flop ratio = Total number of flip-flops / Total number of Cells**
